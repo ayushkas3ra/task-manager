@@ -1,0 +1,272 @@
+/* 1. Design variables */
+
+:root {
+  --background: #f4f4f5;
+  --surface: #ffffff;
+  --primary: #18181b;
+  --secondary: #71717a;
+  --border: #e4e4e7;
+  --danger: #b91c1c;
+  --danger-light: #fee2e2;
+  --radius: 8px;
+}
+
+/* 2. Reset and base styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--background);
+  color: var(--primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* 3. Main container */
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.inputBox {
+  background-color: var(--surface);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* 4. Task input form */
+
+#submitForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+#submitForm label {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#inputArea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--primary);
+}
+
+#inputArea::placeholder {
+  color: var(--secondary);
+}
+
+#inputArea:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* 5. Common button styles */
+
+.btn,
+.deleteBtn {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--background);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.addTaskBtn {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.addTaskBtn:hover {
+  background-color: #3f3f46;
+}
+
+/* 6. Task list */
+
+.tasks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: #fafafa;
+}
+
+.tasks li input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.tasks li span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: var(--secondary);
+}
+
+/* 7. Delete button */
+
+.deleteBtn {
+  background-color: var(--danger-light);
+  color: var(--danger);
+  border: none;
+  flex-shrink: 0;
+  text-transform: capitalize;
+}
+
+.deleteBtn:hover {
+  background-color: #fecaca;
+}
+
+/* 8. Empty state */
+
+.tasks li:not([data-id]) {
+  justify-content: center;
+  padding: 32px 16px;
+  color: var(--secondary);
+  border-style: dashed;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 9. Status and filter section */
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.statusText {
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+.statusBtns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.statusBtn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.active-filter,
+.active-filter:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.clearBtn {
+  color: var(--danger);
+  border-color: transparent;
+}
+
+.clearBtn:hover {
+  background-color: var(--danger-light);
+}
+
+/* 10. Mobile responsiveness */
+
+@media (max-width: 480px) {
+  .container {
+    margin: 24px auto;
+    padding: 0 12px;
+  }
+
+  .inputBox {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .tasks li {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .statusBtns {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .statusBtn .btn {
+    flex: 1;
+  }
+
+  .clearBtn {
+    width: 100%;
+  }
+}

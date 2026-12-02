@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Task manager</h1>
+      <div class="inputBox">
+        <form id="submitForm">
+          <label for="inputArea">Enter your task</label>
+          <input
+            id="inputArea"
+            type="text"
+            placeholder="Type here..."
+            required
+          />
+          <button class="btn addTaskBtn" type="submit">Add</button>
+        </form>
+        <ul class="tasks"></ul>
+        <div class="status">
+          <p class="statusText"></p>
+          <div class="statusBtns">
+            <div class="statusBtn">
+              <button class="btn showAllBtn active-filter">All</button>
+              <button class="btn showActiveBtn active-filter">Active</button>
+              <button class="btn showDoneBtn active-filter">Done</button>
+            </div>
+            <button class="btn clearBtn">Clear completed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
