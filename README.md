@@ -61,4 +61,4 @@ The application passed 28 manual test cases covering task management, input vali
 
 ## Live Demo
 
-Coming soon.
+https://ayushkas3ra.github.io/task-manager/
